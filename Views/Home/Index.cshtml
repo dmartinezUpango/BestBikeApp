@@ -1,8 +1,85 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model List<BestBikeApp.Models.Bike>
+
+@{
+    ViewData["Title"] = "BestBikeApp - Tu Tienda de Bicicletas";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<link rel="stylesheet" href="~/css/index.css" />
+
+<div class="hero-section">
+    <h1>🚴 BestBikeApp</h1>
+    <p>Descubre la bicicleta perfecta para tus aventuras</p>
+    <button class="cta-button">Explorar Catálogo</button>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="feature">
+                    <div class="feature-icon">✅</div>
+                    <h3>Calidad Garantizada</h3>
+                    <p>Todas nuestras bicicletas cumplen los más altos estándares de calidad</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Envío Rápido</h3>
+                    <p>Entrega en 24-48 horas a toda la península</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Mejor Precio</h3>
+                    <p>Los precios más competitivos del mercado</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Nuestro Catálogo</h2>
+
+<div class="bikes-grid">
+    @foreach (var bike in Model)
+    {
+        <a href="/Home/Details/@bike.Id" style="text-decoration: none; color: inherit;">
+            <div class="bike-card">
+                <img src="@bike.ImageUrl" alt="@bike.Name" class="bike-image" />
+                <div class="bike-content">
+                    <span class="bike-category">@bike.Category</span>
+                    <h3 class="bike-name">@bike.Name</h3>
+                    <p class="bike-description">@bike.Description</p>
+                    <div class="bike-rating">
+                        ⭐ @bike.Rating.ToString("F1") / 5.0
+                    </div>
+                    <div class="bike-footer">
+                        <div>
+                            <div class="bike-price">@bike.Price.ToString("C")</div>
+                            <div class="bike-stock @(bike.Stock < 5 ? "low-stock" : "")">
+                                @if (bike.Stock > 0)
+                                {
+                                    <span>Stock: @bike.Stock</span>
+                                }
+                                else
+                                {
+                                    <span>Agotado</span>
+                                }
+                            </div>
+                        </div>
+                        @if (bike.Stock > 0)
+                        {
+                            <button class="add-to-cart" onclick="event.preventDefault(); event.stopPropagation();">Detalles</button>
+                        }
+                        else
+                        {
+                            <button class="add-to-cart" disabled style="opacity: 0.5; cursor: not-allowed;">No disponible</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </a>
+    }
 </div>

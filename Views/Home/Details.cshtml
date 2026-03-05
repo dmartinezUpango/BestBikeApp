@@ -1,0 +1,84 @@
+@model BestBikeApp.Models.Bike
+
+@{
+    ViewData["Title"] = $"{Model?.Name} - BestBikeApp";
+}
+
+<link rel="stylesheet" href="~/css/details.css" />
+
+<a href="/" class="back-link">← Volver al catálogo</a>
+
+<div class="details-container">
+    <div class="row">
+        <div class="col-lg-6">
+            <img src="@Model.ImageUrl" alt="@Model.Name" class="bike-image-large" />
+        </div>
+        <div class="col-lg-6">
+            <div class="details-info">
+                <span class="details-category">@Model.Category</span>
+                <h1>@Model.Name</h1>
+                <div class="rating">
+                    ⭐ @Model.Rating.ToString("F1") / 5.0
+                </div>
+
+                <div class="price-section">
+                    <div class="price-label">Precio</div>
+                    <div class="price-amount">@Model.Price.ToString("C")</div>
+                    
+                    @if (Model.Stock > 0)
+                    {
+                        <div class="stock-status @(Model.Stock < 5 ? "low-stock" : "in-stock")">
+                            @if (Model.Stock < 5)
+                            {
+                                <span>⚠️ Solo @Model.Stock disponibles</span>
+                            }
+                            else
+                            {
+                                <span>✅ En stock (@Model.Stock unidades)</span>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="stock-status out-stock">
+                            ❌ Agotado
+                        </div>
+                    }
+                </div>
+
+                <p class="details-description">
+                    @Model.Description
+                </p>
+
+                @if (Model.Stock > 0)
+                {
+                    <div class="quantity-selector">
+                        <label for="quantity">Cantidad:</label>
+                        <input type="number" id="quantity" min="1" max="@Model.Stock" value="1" />
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-buy">🛒 Añadir al carrito</button>
+                        <button class="btn-wishlist">❤️ Guardar</button>
+                    </div>
+                }
+                else
+                {
+                    <button class="btn-buy" disabled>Producto no disponible</button>
+                }
+
+                <div class="features">
+                    <h3>Características principales</h3>
+                    <ul>
+                        <li>Marco de aleación ligera</li>
+                        <li>Cambios Shimano de precisión</li>
+                        <li>Frenos hidráulicos de disco</li>
+                        <li>Ruedas de alta resistencia</li>
+                        <li>Garantía de 2 años</li>
+                        <li>Envío gratuito a la península</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
